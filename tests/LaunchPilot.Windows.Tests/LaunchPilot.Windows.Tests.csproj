@@ -18,6 +18,26 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\LaunchPilot.Windows\LaunchPilot.Windows.csproj" />
+    <ProjectReference Include="..\LaunchPilot.ProcessProbe\LaunchPilot.ProcessProbe.csproj"
+                  ReferenceOutputAssembly="false" />
   </ItemGroup>
+
+    <!-- Keep the test-only executable and its runtime files together. -->
+  <Target Name="CopyProcessProbe" AfterTargets="Build">
+    <PropertyGroup>
+      <_ProcessProbeOutput>$(MSBuildProjectDirectory)\..\LaunchPilot.ProcessProbe\bin\$(Configuration)\net10.0</_ProcessProbeOutput>
+    </PropertyGroup>
+
+    <Error Condition="!Exists('$(_ProcessProbeOutput)\LaunchPilot.ProcessProbe.exe')"
+           Text="The LaunchPilot process probe executable was not built." />
+
+    <ItemGroup>
+      <_ProcessProbeFiles Include="$(_ProcessProbeOutput)\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_ProcessProbeFiles)"
+          DestinationFiles="@(_ProcessProbeFiles->'$(TargetDir)ProcessProbe\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>
