@@ -79,7 +79,7 @@ dotnet test LaunchPilot.sln
 ## Roadmap
 
 - [ ] Motor de orquestração de aplicativos
-- [ ] Detecção e identificação de monitores
+- [x] Detecção e identificação de monitores
 - [ ] Gerenciamento de processos e janelas
 - [ ] Gerenciamento de perfis
 - [ ] Interface desktop de configuração

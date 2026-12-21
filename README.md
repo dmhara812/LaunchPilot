@@ -79,7 +79,7 @@ dotnet test LaunchPilot.sln
 ## Roadmap
 
 - [ ] Application orchestration engine
-- [ ] Monitor detection and identification
+- [x] Monitor detection and identification
 - [ ] Process and window management
 - [ ] Workspace profile management
 - [ ] Desktop configuration interface

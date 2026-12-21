@@ -21,3 +21,7 @@ This project follows Semantic Versioning.
 - Workspace profile validation and unit tests.
 - Display detection, process launching and window management contracts.
 - Runtime process identity and operation result models.
+- Windows display enumeration with virtual desktop geometry and work areas.
+- Best-effort device-derived display identities and friendly names.
+- Logical mirrored display grouping and transient identity classification.
+- Display detection integration tests and native structure layout checks.
