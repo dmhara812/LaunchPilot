@@ -28,3 +28,6 @@ This project follows Semantic Versioning.
 - Windows executable launching with explicit argument and working directory handling.
 - Runtime process identity capture using process ID and UTC start time.
 - Process launch validation, cancellation handling and integration tests with a dedicated process probe.
+- Windows top-level window discovery with process identity verification.
+- Conservative window candidate filtering, bounded lookup and cancellation.
+- Integration tests for delayed, multiple and auxiliary windows using a dedicated WPF probe.
