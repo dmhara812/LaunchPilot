@@ -35,3 +35,12 @@ This project follows Semantic Versioning.
 - Working-area-relative custom bounds and per-monitor DPI handling.
 - Window identity and monitor validation with native placement readback.
 - Multi-monitor window placement integration tests using the WPF probe.
+- Sequential workspace profile execution with per-application launch delays.
+- Display fallback policies and individual application execution results.
+- Cancellation-aware workspace execution and protection against overlapping runs.
+- End-to-end workspace execution tests with process and window probes.
+- JSON v1 workspace profile persistence with per-user storage.
+- Explicit profile creation, retrieval, update, deletion and catalog diagnostics.
+- Validated workspace profile import and export with conflict protection.
+- Temporary-file writes and explicit replacement of existing profile documents.
+- Automated profile persistence and JSON validation tests.
