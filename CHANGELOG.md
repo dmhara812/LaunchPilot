@@ -25,3 +25,6 @@ This project follows Semantic Versioning.
 - Best-effort device-derived display identities and friendly names.
 - Logical mirrored display grouping and transient identity classification.
 - Display detection integration tests and native structure layout checks.
+- Windows executable launching with explicit argument and working directory handling.
+- Runtime process identity capture using process ID and UTC start time.
+- Process launch validation, cancellation handling and integration tests with a dedicated process probe.
