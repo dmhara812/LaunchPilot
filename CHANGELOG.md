@@ -31,3 +31,7 @@ This project follows Semantic Versioning.
 - Windows top-level window discovery with process identity verification.
 - Conservative window candidate filtering, bounded lookup and cancellation.
 - Integration tests for delayed, multiple and auxiliary windows using a dedicated WPF probe.
+- Windows window placement in normal and maximized modes.
+- Working-area-relative custom bounds and per-monitor DPI handling.
+- Window identity and monitor validation with native placement readback.
+- Multi-monitor window placement integration tests using the WPF probe.
