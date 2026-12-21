@@ -5,6 +5,11 @@ All notable changes to LaunchPilot will be documented in this file.
 This project follows Semantic Versioning.
 
 ## [Unreleased]
+- Workspace profiles and application launch configuration models.
+- Window placement and missing display behavior models.
+- Workspace profile validation and unit tests.
+- Display detection, process launching and window management contracts.
+- Runtime process identity and operation result models.
 
 ### Added
 
