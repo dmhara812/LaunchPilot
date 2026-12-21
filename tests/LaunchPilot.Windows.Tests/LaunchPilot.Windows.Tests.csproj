@@ -20,6 +20,8 @@
     <ProjectReference Include="..\..\src\LaunchPilot.Windows\LaunchPilot.Windows.csproj" />
     <ProjectReference Include="..\LaunchPilot.ProcessProbe\LaunchPilot.ProcessProbe.csproj"
                   ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\LaunchPilot.WindowProbe\LaunchPilot.WindowProbe.csproj"
+                  ReferenceOutputAssembly="false" />
   </ItemGroup>
 
     <!-- Keep the test-only executable and its runtime files together. -->
@@ -37,6 +39,24 @@
 
     <Copy SourceFiles="@(_ProcessProbeFiles)"
           DestinationFiles="@(_ProcessProbeFiles->'$(TargetDir)ProcessProbe\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+    <!-- Build and copy the independent WPF test fixture into the test output. -->
+  <Target Name="CopyWindowProbe" AfterTargets="Build">
+    <PropertyGroup>
+      <_WindowProbeOutput>$(MSBuildProjectDirectory)\..\LaunchPilot.WindowProbe\bin\$(Configuration)\net10.0-windows</_WindowProbeOutput>
+    </PropertyGroup>
+
+    <Error Condition="!Exists('$(_WindowProbeOutput)\LaunchPilot.WindowProbe.exe')"
+           Text="The LaunchPilot window probe executable was not built." />
+
+    <ItemGroup>
+      <_WindowProbeFiles Include="$(_WindowProbeOutput)\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(_WindowProbeFiles)"
+          DestinationFiles="@(_WindowProbeFiles->'$(TargetDir)WindowProbe\%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" />
   </Target>
 
