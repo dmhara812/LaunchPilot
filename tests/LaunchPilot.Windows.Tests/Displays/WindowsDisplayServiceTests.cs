@@ -43,7 +43,7 @@ public sealed class WindowsDisplayServiceTests
         }
 
         Assert.NotEmpty(displays);
-        Assert.Single(displays.Where(display => display.IsPrimary));
+        Assert.Single(displays, display => display.IsPrimary);
 
         Assert.Equal(
             displays.Count,
